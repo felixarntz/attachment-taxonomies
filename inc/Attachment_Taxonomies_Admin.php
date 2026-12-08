@@ -236,12 +236,45 @@ final class Attachment_Taxonomies_Admin {
 
 		?>
 		<style type="text/css">
-			.media-modal-content .media-frame .media-toolbar-secondary > select {
-				width: calc(<?php echo esc_attr( $pct ); ?>% - 12px) !important;
+			.media-toolbar-secondary {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
 			}
 
-			.media-modal-content .media-frame .media-toolbar-secondary:has(#media-attachment-filters) > select {
-				width: calc(<?php echo esc_attr( $pct_with_type ); ?>% - 12px) !important;
+			.media-toolbar-secondary label[for="media-attachment-attachment-category-filters"] {
+				grid-area: 1 / 2 / 2 / 2;
+			}
+
+			.media-toolbar-secondary select[id="media-attachment-attachment-category-filters"] {
+				grid-area: 2 / 2 / 2 / 2;
+			}
+
+			.media-toolbar-secondary label[for="media-attachment-attachment-tag-filters"] {
+				grid-area: 1 / 3 / 2 / 3;
+			}
+
+			.media-toolbar-secondary select[id="media-attachment-attachment-tag-filters"] {
+				grid-area: 2 / 3 / 2 / 3;
+			}
+
+			.media-toolbar-secondary:has(#media-attachment-filters) label[for="media-attachment-attachment-category-filters"] {
+				grid-area: 1 / 3 / 2 / 3;
+			}
+
+			.media-toolbar-secondary:has(#media-attachment-filters) select[id="media-attachment-attachment-category-filters"] {
+				grid-area: 2 / 3 / 2 / 3;
+			}
+
+			.media-toolbar-secondary:has(#media-attachment-filters) label[for="media-attachment-attachment-tag-filters"] {
+				grid-area: 1 / 4 / 2 / 4;
+			}
+
+			.media-toolbar-secondary:has(#media-attachment-filters) select[id="media-attachment-attachment-tag-filters"] {
+				grid-area: 2 / 4 / 2 / 4;
+			}
+
+			div.media-modal-content .media-frame .media-toolbar-secondary:has(#media-attachment-filters, #media-attachment-date-filters) > select {
+				width: 100%;
 			}
 
 			.attachment-details .setting.attachment-taxonomy-input,
